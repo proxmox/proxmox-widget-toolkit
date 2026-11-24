@@ -1015,7 +1015,9 @@ Ext.define('Proxmox.Utils', {
             }
             task.starttime = parseInt(res[6], 16);
             task.type = res[7];
-            task.id = Proxmox.Utils.systemd_unescape(res[8]);
+            // only UPIDs with a task ID (Rust based products) escape their worker ID, Perl based
+            // ones write it as is, e.g. "7003,7004" or a job ID with a dash
+            task.id = res[5] !== undefined ? Proxmox.Utils.systemd_unescape(res[8]) : res[8];
             task.user = res[9];
 
             task.desc = Proxmox.Utils.format_task_description(task.type, task.id);
