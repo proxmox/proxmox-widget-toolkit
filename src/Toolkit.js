@@ -293,6 +293,12 @@ Ext.define('Proxmox.form.ComboBox', {
     // we also want to open the trigger on editable comboboxes by default
     initComponent: function () {
         let me = this;
+
+        me.listConfig ??= {};
+        if (!me.listConfig.getInnerTpl) {
+            me.listConfig.getInnerTpl = (field) => `{${field}:htmlEncode}`;
+        }
+
         me.callParent();
 
         if (me.editable) {
