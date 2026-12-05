@@ -47,6 +47,14 @@ Ext.define('Proxmox.window.TaskProgress', {
                     pbar.reset();
                     pbar.updateText('Done!');
                     Ext.Function.defer(me.close, 1000, me);
+                } else if (Proxmox.Utils.parse_task_status(exitstatus) === 'warning') {
+                    // the task did its work, but its log says what needs attention
+                    me.close();
+                    Ext.create('Proxmox.window.TaskViewer', {
+                        autoShow: true,
+                        upid: me.upid,
+                        extraTitle: ` (${Proxmox.Utils.format_task_status(exitstatus)})`,
+                    });
                 } else {
                     me.close();
                     Ext.Msg.alert('Task failed', Ext.htmlEncode(exitstatus));
