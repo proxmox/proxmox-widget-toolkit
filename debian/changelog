@@ -1,3 +1,12 @@
+proxmox-widget-toolkit (5.2.24) trixie; urgency=medium
+
+  * toolkit: override: combobox encode displayfield of combo items by default
+    and drop local settings for the same behavior:
+    - drop duplicate encoding in the Realm model
+    - drop encoding for displayfield in proxmoxKVBox
+
+ -- Proxmox Support Team <support@proxmox.com>  Wed, 09 Dec 2026 17:21:19 +0100
+
 proxmox-widget-toolkit (5.2.23) trixie; urgency=medium
 
   * utils: avoid throwing an unhandled JavaScript error when an error or
