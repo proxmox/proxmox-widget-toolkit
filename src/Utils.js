@@ -1776,8 +1776,8 @@ Ext.define('Proxmox.Utils', {
             // too use the default as initial value.
             if (propSchema.enum) {
                 // Keep the display values as plaintext, since the input
-                // element shows them as-is. Only the dropdown list renders
-                // them as HTML, so encode them there by using listConfig below
+                // element shows them as-is. The dropdown list renders them
+                // as HTML, but the ComboBox override in Toolkit.js encodes them.
                 let comboItems = propSchema.enum.map((item) => [item, String(item)]);
 
                 if (isOptional) {
@@ -1795,9 +1795,6 @@ Ext.define('Proxmox.Utils', {
                     xtype: 'proxmoxKVComboBox',
                     comboItems: comboItems,
                     deleteEmpty: !context.isCreate && isOptional,
-                    listConfig: {
-                        getInnerTpl: (displayField) => `{${displayField}:htmlEncode}`,
-                    },
                 });
             } else if (!context.isCreate && isOptional) {
                 // Clearing an optional field must delete the property, otherwise it would keep
