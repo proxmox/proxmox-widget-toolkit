@@ -363,10 +363,12 @@ Ext.define('Proxmox.window.Edit', {
             me.tools = [resetTool];
         }
 
-        if (inputPanel && inputPanel.hasAdvanced) {
+        let advancedPanels = me.formPanel.query('inputpanel').filter((panel) => panel.hasAdvanced);
+
+        if (advancedPanels.length > 0) {
             let sp = Ext.state.Manager.getProvider();
             let advchecked = sp.get('proxmox-advanced-cb');
-            inputPanel.setAdvancedVisible(advchecked);
+            advancedPanels.forEach((panel) => panel.setAdvancedVisible(advchecked));
             me.buttons.unshift({
                 xtype: 'proxmoxcheckbox',
                 itemId: 'advancedcb',
@@ -376,7 +378,7 @@ Ext.define('Proxmox.window.Edit', {
                 value: advchecked,
                 listeners: {
                     change: function (cb, val) {
-                        inputPanel.setAdvancedVisible(val);
+                        advancedPanels.forEach((panel) => panel.setAdvancedVisible(val));
                         sp.set('proxmox-advanced-cb', val);
                     },
                 },
@@ -403,16 +405,15 @@ Ext.define('Proxmox.window.Edit', {
 
         me.callParent();
 
-        if (inputPanel?.hasAdvanced) {
-            let advancedItems = inputPanel.down('#advancedContainer').query('field');
-            advancedItems.forEach(function (field) {
+        me.formPanel.query('#advancedContainer').forEach(function (container) {
+            container.query('field').forEach(function (field) {
                 me.mon(field, 'validitychange', (f, valid) => {
                     if (!valid) {
                         f.up('inputpanel').setAdvancedVisible(true);
                     }
                 });
             });
-        }
+        });
 
         // always mark invalid fields
         me.on('afterlayout', function () {
