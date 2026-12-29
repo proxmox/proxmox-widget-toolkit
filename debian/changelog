@@ -1,3 +1,17 @@
+proxmox-widget-toolkit (5.2.25) trixie; urgency=medium
+
+  * window: edit: let the 'Advanced' checkbox control the advanced options
+    of all panels, not only those of the first one.
+
+  * utils: show the ID of a guest, storage or job in task titles as it is.
+    Before, a dash in the ID was shown as a slash for tasks of Proxmox VE
+    and Mail Gateway.
+
+  * window: task progress: open the log of a task that ended with warnings
+    instead of reporting the task as failed.
+
+ -- Proxmox Support Team <support@proxmox.com>  Tue, 29 Dec 2026 16:23:14 +0100
+
 proxmox-widget-toolkit (5.2.24) trixie; urgency=medium
 
   * toolkit: override: combobox encode displayfield of combo items by default
